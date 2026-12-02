@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Princesita Hermosa 💖✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mi-fondo-principal: url('fondos/fondo1.jpg');
+    --mi-fondo-estrellas: url('fondos/fondo2.jpg');
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image: 
+      linear-gradient(180deg, rgba(255, 182, 213, 0.55) 0%, rgba(168, 72, 138, 0.65) 45%, rgba(20, 9, 40, 0.88) 100%),
+      var(--mi-fondo-principal),
+      linear-gradient(180deg, #ffc2d9 0%, #e07ab3 35%, #5b286e 70%, #120724 100%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  #estrellas-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .contenedor {
+    position: relative;
+    z-index: 2;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 45px 20px 90px;
+  }
+
+  header {
+    text-align: center;
+    padding: 35px 20px 25px;
+  }
+
+  .cinta-peli {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 7px 24px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 20px rgba(219, 39, 119, 0.3);
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 6.5vw, 5rem);
+    color: #fff;
+    text-shadow: 0 4px 25px rgba(190, 24, 93, 0.7), 0 0 45px rgba(255, 192, 203, 0.9);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .subtitulo {
+    font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.65;
+    color: #fff5f9;
+    text-shadow: 0 2px 12px rgba(70, 10, 45, 0.6);
+  }
+
+  .caja-personajes {
+    margin: 35px auto 55px;
+    max-width: 640px;
+    background: rgba(20, 9, 42, 0.55);
+    backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    border-radius: 34px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(100, 15, 65, 0.4);
+  }
+
+  .caja-personajes img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    background: #100926;
+    border-radius: 22px;
+    margin-bottom: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 25px rgba(255, 130, 190, 0.35);
+  }
+
+  .frase-personajes {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.85rem;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(140, 20, 80, 0.6);
+  }
+
+  .caja-razones {
+    background: linear-gradient(135deg, rgba(255, 205, 228, 0.28), rgba(255, 145, 195, 0.2));
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 230, 242, 0.65);
+    border-radius: 30px;
+    padding: 35px 25px;
+    text-align: center;
+    margin-bottom: 55px;
+    box-shadow: 0 15px 40px rgba(60, 10, 50, 0.3);
+  }
+
+  .caja-razones h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: #fff;
+    margin-bottom: 15px;
+  }
+
+  .texto-razon-dinamica {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    color: #fff0f7;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-rosa-magico {
+    background: linear-gradient(135deg, #ff75b5, #e63986);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    padding: 13px 30px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(230, 57, 134, 0.5);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-rosa-magico:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(255, 105, 180, 0.75);
+  }
+
+  .grid-dedicatorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .tarjeta-amor {
+    background: rgba(255, 224, 238, 0.22);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 225, 240, 0.55);
+    border-radius: 26px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: transform 0.35s ease;
+  }
+
+  .tarjeta-amor:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 224, 238, 0.32);
+  }
+
+  .tarjeta-amor h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.95rem;
+    color: #ffe3f0;
+    margin: 8px 0 10px;
+  }
+
+  .tarjeta-amor p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .seccion-promesas {
+    background: rgba(45, 14, 62, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 195, 225, 0.45);
+    border-radius: 30px;
+    padding: 38px 28px;
+    margin-bottom: 65px;
+    text-align: center;
+  }
+
+  .seccion-promesas h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.6rem;
+    color: #ffd1e8;
+    margin-bottom: 22px;
+  }
+
+  .lista-promesas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+    text-align: left;
+  }
+
+  .promesa-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 18px;
+    border-radius: 18px;
+    border-left: 4px solid #ff85c0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .seccion-ojos {
+    margin-bottom: 65px;
+    padding: 50px 25px;
+    border-radius: 35px;
+    background-image: 
+      radial-gradient(circle at center, rgba(145, 45, 115, 0.45) 0%, rgba(14, 6, 32, 0.85) 100%),
+      var(--mi-fondo-estrellas);
+    background-size: cover;
+    background-position: center;
+    border: 2px solid rgba(255, 210, 235, 0.45);
+    box-shadow: 0 0 65px rgba(240, 110, 180, 0.28);
+    text-align: center;
+  }
+
+  .seccion-ojos h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    color: #ffe0f0;
+    margin-bottom: 10px;
+    text-shadow: 0 0 22px rgba(255, 160, 210, 0.85);
+  }
+
+  .intro-ojos {
+    max-width: 680px;
+    margin: 0 auto 38px;
+    font-size: 1.05rem;
+    color: #fad7e9;
+    line-height: 1.6;
+  }
+
+  .galeria-estelar-ojos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+  }
+
+  .marco-estrella-ojo {
+    width: 265px;
+    background: rgba(20, 8, 38, 0.55);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 215, 235, 0.5);
+    border-radius: 26px;
+    padding: 22px 18px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .marco-estrella-ojo:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 35px rgba(255, 175, 220, 0.55);
+  }
+
+  .circulo-foto-ojo {
+    width: 195px;
+    height: 195px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ffc2df;
+    box-shadow: 0 0 28px rgba(255, 150, 205, 0.75);
+    position: relative;
+    cursor: pointer;
+  }
+
+  .circulo-foto-ojo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overlay-subir {
+    position: absolute;
+    inset: 0;
+    background: rgba(35, 10, 45, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    font-size: 0.85rem;
+    color: #ffd6ea;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .circulo-foto-ojo:hover .overlay-subir {
+    opacity: 1;
+  }
+
+  .marco-estrella-ojo p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #ffd9ec;
+  }
+
+  .seccion-musica {
+    background: rgba(22, 9, 38, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 182, 217, 0.45);
+    border-radius: 30px;
+    padding: 38px 26px;
+  }
+
+  .seccion-musica h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+    text-align: center;
+    color: #ffd1e8;
+    margin-bottom: 8px;
+  }
+
+  .nota-musica {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #e8bfd6;
+    margin-bottom: 28px;
+  }
+
+  .lista-canciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  .cancion-card {
+    background: linear-gradient(135deg, rgba(255, 165, 208, 0.16), rgba(75, 30, 95, 0.42));
+    border: 1px solid rgba(255, 195, 225, 0.35);
+    border-radius: 20px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cancion-card.activa {
+    border-color: #ff99cc;
+    box-shadow: 0 0 25px rgba(255, 120, 185, 0.4);
+  }
+
+  .cancion-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .btn-play {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #ff7eb3, #ff4d94);
+    color: white;
+    font-size: 1.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .info-cancion h4 {
+    font-size: 1.06rem;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .info-cancion span {
+    font-size: 0.84rem;
+    color: #ffc4e1;
+  }
+
+  .frase-cancion {
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.45;
+    color: #f9dfec;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 10px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 55px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.9rem;
+    color: #ffd6ea;
+    text-shadow: 0 0 18px rgba(255, 130, 190, 0.75);
+  }
+
+  .corazon-clic {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.4rem;
+    animation: subirCorazon 1.4s ease-out forwards;
+    z-index: 9999;
+  }
+
+  @keyframes subirCorazon {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-90px) scale(1.4); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="estrellas-canvas"></canvas>
+
+<div class="contenedor">
+
+  <header>
+    <div class="cinta-peli">✨ Para la niña más hermosa del mundo ✨</div>
+    <h1>Mi Princesita Hermosa</h1>
+    <p class="subtitulo">
+      Eres mi güerita hermosa, mi niña de ojitos bonitos y la historia más bonita que me ha tocado vivir. 
+      <strong>Te amooo con todo mi corazón.</strong>
+    </p>
+  </header>
+
+  <section class="caja-personajes">
+    <img src="fotos_juntos/conectamos.jpg" onerror="this.src='https://placehold.co/640x360/100926/ffcce6?text=fotos_juntos/conectamos.jpg'" alt="Tú y yo conectamos 13-02-23">
+    <div class="frase-personajes">Tú y yo conectamos desde el 13-02-23 💕</div>
+  </section>
+
+  <section class="caja-razones">
+    <h2>✨ Toca para leer algo que amo de ti ✨</h2>
+    <div class="texto-razon-dinamica" id="frase-box">
+      "Desde que llegaste, mi vida parece mi película favorita y tú eres la protagonista."
+    </div>
+    <button class="btn-rosa-magico" onclick="siguienteFrase()">💖 Ver otra frase bonita</button>
+  </section>
+
+  <section class="grid-dedicatorias">
+    <div class="tarjeta-amor">
+      <div style="font-size:2.2rem;">👑</div>
+      <h3>Mi Princesita Hermosa</h3>
+      <p>Mereces todo lo bonito de este mundo, que te cuiden, te consientan y te hagan sonreír todos los días.</p>
+    </div>
+
+    <div class="tarjeta-amor">
+      <div style="font-size:2.2rem;">🌸</div>
+      <h3>Mi Güerita Hermosa</h3>
+      <p>Cada día me gustas más; tienes una luz tan linda que ilumina hasta mis días más nublados.</p>
+    </div>
+
+    <div class="tarjeta-amor">
+      <div style="font-size:2.2rem;">👀</div>
+      <h3>Mi Niña de Ojitos Bonitos</h3>
+      <p>Podría quedarme mirando tus ojos toda la vida sin cansarme nunca, porque ahí está mi hogar.</p>
+    </div>
+
+    <div class="tarjeta-amor">
+      <div style="font-size:2.2rem;">💖</div>
+      <h3>Te Amooo con Todo mi Corazón</h3>
+      <p>Eres mi persona favorita, mi mejor coincidencia y el amor más sincero que tengo.</p>
+    </div>
+  </section>
+
+  <section class="seccion-promesas">
+    <h2>🌙 Mis Promesas Para Ti, Mi Princesita 🌙</h2>
+    <div class="lista-promesas">
+      <div class="promesa-item">✨ Recordarte todos los días lo hermosa, valiosa y especial que eres para mí.</div>
+      <div class="promesa-item">✨ Escuchar nuestras canciones juntos y dedicarte cada letra bonita.</div>
+      <div class="promesa-item">✨ Estar contigo en las buenas, en las malas y en cada aventura de película.</div>
+      <div class="promesa-item">✨ Cuidar siempre el corazón de mi niña de ojitos bonitos.</div>
+    </div>
+  </section>
+
+  <section class="seccion-ojos">
+    <h2>✨ Las Estrellas y tus Ojitos Bonitos ✨</h2>
+    <p class="intro-ojos">
+      Ni todas las estrellas juntas brillan como tú cuando me miras.
+    </p>
+
+    <div class="galeria-estelar-ojos">
+      <div class="marco-estrella-ojo">
+        <label class="circulo-foto-ojo">
+          <img id="preview-ojo-1" src="fotos_juntos/ojos1.jpg" onerror="this.src='https://placehold.co/400x400/3b154a/ffcce6?text=ojos1.jpg'" alt="Ojitos bonitos 1">
+          <div class="overlay-subir">📸 Clic para cambiar foto</div>
+          <input type="file" accept="image/*" hidden onchange="cargarFotoOjo(event, 'preview-ojo-1')">
+        </label>
+        <p>El brillo que me enamora ✨</p>
+      </div>
+
+      <div class="marco-estrella-ojo">
+        <label class="circulo-foto-ojo">
+          <img id="preview-ojo-2" src="fotos_juntos/ojos2.jpg" onerror="this.src='https://placehold.co/400x400/4d1959/ffcce6?text=ojos2.jpg'" alt="Ojitos bonitos 2">
+          <div class="overlay-subir">📸 Clic para cambiar foto</div>
+          <input type="file" accept="image/*" hidden onchange="cargarFotoOjo(event, 'preview-ojo-2')">
+        </label>
+        <p>Mi universo entero 🌟</p>
+      </div>
+
+      <div class="marco-estrella-ojo">
+        <label class="circulo-foto-ojo">
+          <img id="preview-ojo-3" src="fotos_juntos/ojos3.jpg" onerror="this.src='https://placehold.co/400x400/2e1040/ffcce6?text=ojos3.jpg'" alt="Ojitos bonitos 3">
+          <div class="overlay-subir">📸 Clic para cambiar foto</div>
+          <input type="file" accept="image/*" hidden onchange="cargarFotoOjo(event, 'preview-ojo-3')">
+        </label>
+        <p>Los ojitos más lindos 💫</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-musica">
+    <h2>🎶 Canciones que Me Recuerdan a Ti 🎶</h2>
+    <p class="nota-musica">
+      Dale play a cualquiera de nuestras canciones especiales 💖
+    </p>
+
+    <div class="lista-canciones">
+      <!-- 1. SPARKS -->
+      <div class="cancion-card" id="card-0">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(0)">▶</button>
+          <div class="info-cancion">
+            <h4>Sparks — Coldplay</h4>
+            <span>La primera para ti ✨</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"My heart is yours, it's you that I hold on to... Yeah, that's what I do."</div>
+        <audio id="audio-0" src="sparks_coldplay.mp3"></audio>
+      </div>
+
+      <!-- 2. TE QUIERO TANTO -->
+      <div class="cancion-card" id="card-1">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(1)">▶</button>
+          <div class="info-cancion">
+            <h4>Te Quiero Tanto</h4>
+            <span>Con todo mi corazón 💖</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Te quiero tanto, tanto, tanto, tanto... cada día un poco más."</div>
+        <audio id="audio-1" src="te_quiero_tanto.mp3"></audio>
+      </div>
+
+      <!-- 3. HASTA LA MUERTE -->
+      <div class="cancion-card" id="card-2">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(2)">▶</button>
+          <div class="info-cancion">
+            <h4>Hasta la Muerte — Eslabón Armado & Iván Cornejo</h4>
+            <span>Por siempre juntos 💫</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Eres mi todo, mi niña bonita, y te voy a amar hasta la muerte..."</div>
+        <audio id="audio-2" src="hasta_la_muerte.mp3"></audio>
+      </div>
+
+      <!-- 4. SOÑÉ -->
+      <div class="cancion-card" id="card-3">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(3)">▶</button>
+          <div class="info-cancion">
+            <h4>Soñé — Zoé</h4>
+            <span>De película 🌙</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Soñé que estabas aquí conmigo... mi amor, mi amor, mi amor."</div>
+        <audio id="audio-3" src="sone_zoe.mp3"></audio>
+      </div>
+
+      <!-- 5. LABIOS ROTOS -->
+      <div class="cancion-card" id="card-4">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(4)">▶</button>
+          <div class="info-cancion">
+            <h4>Labios Rotos — Zoé</h4>
+            <span>Solo tú 💕</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Regálame tu corazón y déjame entrar a ese lugar, donde nacen las flores..."</div>
+        <audio id="audio-4" src="labios_rotos.mp3"></audio>
+      </div>
+
+      <!-- 6. AMOR -->
+      <div class="cancion-card" id="card-5">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(5)">▶</button>
+          <div class="info-cancion">
+            <h4>Amor</h4>
+            <span>Mi princesita 👑</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Amor, amor, amor... nació de ti, nació de mí, de la esperanza."</div>
+        <audio id="audio-5" src="amor.mp3"></audio>
+      </div>
+
+      <!-- 7. CHACHACHÁ -->
+      <div class="cancion-card" id="card-6">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(6)">▶</button>
+          <div class="info-cancion">
+            <h4>Chachachá — Jósean Log</h4>
+            <span>Bailando contigo 🌸</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Dame de tu vida y de tu tiempo, que quiero bailar contigo hasta el final..."</div>
+        <audio id="audio-6" src="chachacha.mp3"></audio>
+      </div>
+
+      <!-- 8. QUÍMICA MAYOR -->
+      <div class="cancion-card" id="card-7">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(7)">▶</button>
+          <div class="info-cancion">
+            <h4>Química Mayor</h4>
+            <span>Conexión perfecta ✨</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Hay una química mayor entre tú y yo que nadie puede explicar..."</div>
+        <audio id="audio-7" src="quimica_mayor.mp3"></audio>
+      </div>
+
+      <!-- 9. ENAMORADO TUYO -->
+      <div class="cancion-card" id="card-8">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(8)">▶</button>
+          <div class="info-cancion">
+            <h4>Enamorado Tuyo</h4>
+            <span>Lo que siento por ti 💗</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Y si te parece que yo estoy enamorado tuyo... es porque es verdad."</div>
+        <audio id="audio-8" src="enamorado_tuyo.mp3"></audio>
+      </div>
+
+      <!-- 10. BUENOS DÍAS AMOR -->
+      <div class="cancion-card" id="card-9">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(9)">▶</button>
+          <div class="info-cancion">
+            <h4>Buenos Días Amor — José José</h4>
+            <span>Cada mañana contigo ☀️</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"solo quiero que recueredes que cada dis que amanezcaa conmigo siempre tendras un buenos dias amor amor amorrrrrrrr"</div>
+        <audio id="audio-9" src="buenos_dias_amor.mp3"></audio>
+      </div>
+
+      <!-- 11. BRILLAS (AL FINAL) -->
+      <div class="cancion-card" id="card-10">
+        <div class="cancion-top">
+          <button class="btn-play" onclick="toggleCancion(10)">▶</button>
+          <div class="info-cancion">
+            <h4>Brillas — León Larregui</h4>
+            <span>Mi estrella favorita 🌟</span>
+          </div>
+        </div>
+        <div class="frase-cancion">"Brillas y brillas tan lindo, y brillamos juntos entre pestañas..."</div>
+        <audio id="audio-10" src="brillas.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Te amooo con todo mi corazón, mi princesita hermosa 💖✨
+  </footer>
+
+</div>
+
+<script>
+  const frases = [
+    '"Eres mi princesita hermosa, la dueña de mis sonrisas y de mis días más felices."',
+    '"Mi güerita hermosa, no tienes idea de lo mucho que me encantas cada día más."',
+    '"Cuando veo tus ojitos bonitos siento que todas las estrellas del cielo bajaron a mirarme."',
+    '"Si volviera a nacer, te volvería a elegir a ti mil veces sin dudarlo."',
+    '"Te amooo con todo mi corazón, hoy y en todas nuestras noches estrelladas."'
+  ];
+  let indiceFrase = 0;
+
+  function siguienteFrase() {
+    const box = document.getElementById('frase-box');
+    box.style.opacity = 0;
+    setTimeout(() => {
+      indiceFrase = (indiceFrase + 1) % frases.length;
+      box.textContent = frases[indiceFrase];
+      box.style.opacity = 1;
+    }, 220);
+  }
+
+  const canvas = document.getElementById('estrellas-canvas');
+  const ctx = canvas.getContext('2d');
+  let estrellas = [];
+  let fugaces = [];
+
+  function ajustarTamano() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', ajustarTamano);
+  ajustarTamano();
+
+  for (let i = 0; i < 140; i++) {
+    estrellas.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radio: Math.random() * 2 + 0.5,
+      alfa: Math.random(),
+      velocidad: Math.random() * 0.02 + 0.005
+    });
+  }
+
+  function animarCielo() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    estrellas.forEach(e => {
+      e.alfa += e.velocidad;
+      if (e.alfa > 1 || e.alfa < 0.15) e.velocidad *= -1;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.radio, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 245, 252, ${e.alfa})`;
+      ctx.fill();
+    });
+
+    if (Math.random() < 0.015 && fugaces.length < 2) {
+      fugaces.push({
+        x: Math.random() * canvas.width * 0.8,
+        y: Math.random() * canvas.height * 0.4,
+        longitud: Math.random() * 95 + 60,
+        velocidad: Math.random() * 7 + 6,
+        opacidad: 1
+      });
+    }
+
+    fugaces.forEach((f, index) => {
+      ctx.beginPath();
+      const grad = ctx.createLinearGradient(f.x, f.y, f.x - f.longitud, f.y - f.longitud * 0.5);
+      grad.addColorStop(0, `rgba(255, 225, 242, ${f.opacidad})`);
+      grad.addColorStop(1, 'rgba(255, 225, 242, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.moveTo(f.x, f.y);
+      ctx.lineTo(f.x - f.longitud, f.y - f.longitud * 0.5);
+      ctx.stroke();
+
+      f.x += f.velocidad;
+      f.y += f.velocidad * 0.5;
+      f.opacidad -= 0.015;
+      if (f.opacidad <= 0) fugaces.splice(index, 1);
+    });
+
+    requestAnimationFrame(animarCielo);
+  }
+  animarCielo();
+
+  function cargarFotoOjo(event, imgId) {
+    const archivo = event.target.files[0];
+    if (archivo) {
+      const lector = new FileReader();
+      lector.onload = e => document.getElementById(imgId).src = e.target.result;
+      lector.readAsDataURL(archivo);
+    }
+  }
+
+  let cancionActual = null;
+  function toggleCancion(indice) {
+    const audio = document.getElementById(`audio-${indice}`);
+    const card = document.getElementById(`card-${indice}`);
+    const btn = card.querySelector('.btn-play');
+
+    if (cancionActual !== null && cancionActual !== indice) {
+      const antAudio = document.getElementById(`audio-${cancionActual}`);
+      const antCard = document.getElementById(`card-${cancionActual}`);
+      antAudio.pause();
+      antAudio.currentTime = 0;
+      antCard.classList.remove('activa');
+      antCard.querySelector('.btn-play').textContent = '▶';
+    }
+
+    if (audio.paused) {
+      audio.play().then(() => {
+        card.classList.add('activa');
+        btn.textContent = '⏸';
+        cancionActual = indice;
+      }).catch(() => {
+        alert('Revisa que el nombre del archivo MP3 coincida exactamente.');
+      });
+    } else {
+      audio.pause();
+      card.classList.remove('activa');
+      btn.textContent = '▶';
+      cancionActual = null;
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+    const corazon = document.createElement('div');
+    corazon.className = 'corazon-clic';
+    corazon.textContent = ['💖', '💕', '✨', '👑'][Math.floor(Math.random() * 4)];
+    corazon.style.left = (e.clientX - 10) + 'px';
+    corazon.style.top = (e.clientY - 10) + 'px';
+    document.body.appendChild(corazon);
+    setTimeout(() => corazon.remove(), 1400);
+  });
+</script>
+
+</body>
+</html>
